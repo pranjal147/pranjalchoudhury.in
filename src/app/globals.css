@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #08090a;
+  --foreground: #f4f4f3;
+  --muted: #9a9a95;
+  --border: #1f201f;
+  --accent: #baff29;
+  --accent-2: #29ffd4;
+  --surface: #101110;
+  --surface-hover: #171816;
+}
+
+.dark {
+  --background: #08090a;
+  --foreground: #f4f4f3;
+  --muted: #9a9a95;
+  --border: #1f201f;
+  --accent: #baff29;
+  --accent-2: #29ffd4;
+  --surface: #101110;
+  --surface-hover: #171816;
+}
+
+:root:not(.dark) {
+  --background: #fbfbf9;
+  --foreground: #0e0f0d;
+  --muted: #63645e;
+  --border: #e4e4df;
+  --accent: #4f9d1f;
+  --accent-2: #0f8f77;
+  --surface: #ffffff;
+  --surface-hover: #f2f2ee;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 64px, black calc(100% - 64px), transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 64px,
+    black calc(100% - 64px),
+    transparent
+  );
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+@keyframes hue-drift {
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(24deg);
+  }
+}
+
+.animate-hue-drift {
+  animation: hue-drift 12s ease-in-out infinite;
+}
+
+@keyframes border-trail {
+  to {
+    offset-distance: 100%;
+  }
 }
