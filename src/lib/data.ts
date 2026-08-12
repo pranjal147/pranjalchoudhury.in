@@ -7,7 +7,7 @@ export const profile = {
   github: "https://github.com/pranjal147",
   resumeUrl: "/Pranjal_Choudhury_Resume.pdf",
   tagline:
-    "I build agentic platforms and self-healing ML infrastructure that ship code, catch failures, and explain themselves — with no human in the loop.",
+    "I build agentic platforms and self-healing ML infrastructure that ship code, catch failures, and explain themselves.",
 };
 
 export const depthStatement = {
@@ -17,79 +17,18 @@ export const depthStatement = {
 };
 
 export const depthLadder = [
-  {
-    layer: "Theory",
-    title: "Transformers, on paper",
-    description:
-      "Attention, backprop, and optimization derived by hand before they're ever written as PyTorch — so debugging a model is reasoning, not guessing.",
-  },
-  {
-    layer: "Modeling",
-    title: "Fine-tuning & retrieval",
-    description:
-      "Prompt/context engineering, embeddings, RAG, and fine-tuning — mT5, Whisper, and LLMs adapted to real, messy, domain data.",
-  },
-  {
-    layer: "Loop engineering",
-    title: "Agent loops that terminate",
-    description:
-      "Designing the perceive → plan → act → observe cycle an agent runs inside: retry and backoff policy, guardrails, convergence and stop conditions — so it makes progress instead of spiraling.",
-  },
-  {
-    layer: "Harness engineering",
-    title: "The scaffolding around the model",
-    description:
-      "Building the harness an agent executes in — tool access, context and memory management, sandboxing, permission boundaries — the difference between a demo and something you can trust unattended.",
-  },
-  {
-    layer: "Distributed systems",
-    title: "Multi-agent, at scale",
-    description:
-      "Agents running in isolated Kubernetes sidecars, coordinated over knowledge graphs and vector retrieval, reindexed continuously — 37 repos deep.",
-  },
-  {
-    layer: "Production",
-    title: "Code that ships",
-    description:
-      "CI/CD, contract validation, automatic rollback, observability — the unglamorous plumbing that decides whether any of the above survives contact with real traffic.",
-  },
+  { layer: "Theory" },
+  { layer: "Modeling" },
+  { layer: "Loop engineering" },
+  { layer: "Harness engineering" },
+  { layer: "Distributed systems" },
+  { layer: "Production" },
 ];
 
 export const heroStats = [
   { value: "37", label: "repos automated by FIOS agents" },
-  { value: "192", label: "tests passing to production" },
-  { value: "800+", label: "views/procs migrated in 1 week" },
-];
-
-export const capabilities = [
-  {
-    index: "01",
-    title: "Agentic delivery platforms",
-    description:
-      "Design LLM-agent systems that ingest change requests, generate code across dozens of repos, and open merge requests autonomously — with impact analysis and rollback built in.",
-    stat: { value: "37", label: "product repos under agent delivery" },
-  },
-  {
-    index: "02",
-    title: "Self-healing ML infra",
-    description:
-      "Build closed-loop MLOps platforms on Kubernetes with drift detection, automated rollback, and LLM-generated root-cause summaries for every remediation.",
-    stat: { value: "0", label: "human interventions required" },
-  },
-  {
-    index: "03",
-    title: "Knowledge-grounded retrieval",
-    description:
-      "Fuse graph databases with vector retrieval — Neo4j service-relationship graphs plus pgvector/Pinecone — continuously reindexed for agents running in isolated sidecars.",
-    stat: { value: "2", label: "retrieval backends fused per system" },
-  },
-  {
-    index: "04",
-    title: "High-stakes data migration",
-    description:
-      "Move production reporting layers between databases fast and safely, with reconciliation validators that check parity at row-level scale before cutover.",
-    stat: { value: "1M", label: "row batches checksummed for parity" },
-  },
+  { value: "800+", label: "views/procs migrated in 1 week vs. 4-month estimate" },
+  { value: "₹15L/mo", label: "delay cost eliminated" },
 ];
 
 export const process = [
@@ -155,27 +94,40 @@ export const experience = [
 
 export const projects = [
   {
+    name: "FIOS",
+    category: "Agentic delivery platform · Uncia Technologies",
+    problem:
+      "Engineering changes routinely touched multiple product repositories, making implementation, validation, and deployment slow and error-prone.",
+    built:
+      "LLM agents ingest Jira change requests and generate code across repositories, backed by AST/dependency-graph impact analysis, pre-merge contract validation, and atomic multi-repo merges with automatic rollback. The retrieval layer fuses Neo4j service-relationship graphs with pgvector/Pinecone, reindexed continuously for agents running in isolated Kubernetes sidecars.",
+    scale: "37 product repositories · AWS EKS · GitLab CI/CD",
+    impact:
+      "Delivery workflow automated end to end — from Jira change request to a validated, gated GitLab merge request.",
+    tags: ["LLM Agents", "GitLab CI/CD", "AST Analysis", "AWS EKS", "Neo4j", "pgvector"],
+    link: null,
+  },
+  {
     name: "SentinelOps",
     category: "Self-healing ML platform",
-    description:
-      "A closed-loop AIOps platform on Kubernetes (k3d) with KServe model serving, MLflow tracking, and Prometheus telemetry — detects drift and triggers automated rollback via ArgoCD with no human intervention. Integrates the Claude API for diagnostic reasoning over failure signals.",
+    problem:
+      "ML inference platforms need to detect failures — latency spikes, drift, resource exhaustion — and respond before they become incidents.",
+    built:
+      "A closed-loop AIOps platform on Kubernetes (k3d) with KServe model serving, MLflow tracking, and Prometheus telemetry. Integrates the Claude API for diagnostic reasoning over failure signals.",
+    scale: "Kubernetes · KServe · MLflow · Prometheus · ArgoCD",
+    impact: "Detects drift and triggers automated rollback via ArgoCD with no human intervention.",
     tags: ["Kubernetes", "KServe", "MLflow", "Prometheus", "ArgoCD", "Claude API"],
     link: "https://github.com/pranjal147/sentinelops",
   },
   {
     name: "Hindi Disfluency Restoration",
     category: "ASR + NLG pipeline",
-    description:
-      "Fuses Whisper-medium-Hindi acoustic embeddings with a fine-tuned mT5 seq2seq model to reconstruct disfluent transcripts, with programmatically generated training labels evaluated on WER.",
+    problem:
+      "Restoring disfluencies in Hindi speech transcripts while preserving semantic content, with no off-the-shelf labeled dataset available.",
+    built:
+      "Whisper-medium-Hindi acoustic embeddings fused with a fine-tuned mT5 seq2seq model, trained on programmatically generated disfluency labels.",
+    scale: "Whisper-medium-Hindi · mT5",
+    impact: "Evaluated on Word Error Rate against the reconstructed transcripts.",
     tags: ["Whisper", "mT5", "ASR", "Seq2Seq", "NLG"],
-    link: "https://github.com/pranjal147",
-  },
-  {
-    name: "FIOS",
-    category: "Agentic delivery platform · Uncia Technologies",
-    description:
-      "Agentic platform automating the software delivery lifecycle — LLM agents ingest Jira change requests, generate code across 37 product repositories, and raise GitLab merge requests autonomously.",
-    tags: ["LLM Agents", "GitLab CI/CD", "AST Analysis", "AWS EKS"],
     link: null,
   },
 ];
@@ -185,7 +137,6 @@ export const techStack = {
     { name: "GitLab CI/CD", icon: "gitlab" },
     { name: "ArgoCD", icon: "argo" },
     { name: "Kubernetes", icon: "kubernetes" },
-    { name: "AWS EKS", icon: "aws" },
     { name: "k3d", icon: "kubernetes" },
     { name: "Docker", icon: "docker" },
     { name: "Helm", icon: "helm" },
@@ -197,7 +148,6 @@ export const techStack = {
     { name: "MLflow", icon: "mlflow" },
     { name: "KServe", icon: "kserve" },
     { name: "Linux", icon: "linux" },
-    { name: "Bash", icon: "bash" },
   ],
   "AI & Agents": [
     { name: "LLM Agent Frameworks", icon: "llm" },
@@ -241,20 +191,8 @@ export const achievements = [
     detail: "2021",
   },
   {
-    title: "Ishan Uday Special Scholarship",
-    detail: "Ministry of Education, Govt. of India, 2020",
-  },
-  {
-    title: "OIL India Merit Scholarship",
-    detail: "2018, 2020",
-  },
-  {
     title: "Engineering blog & workshops",
     detail: "Co-authored Uncia's blog on multi-agent orchestration; led 2 internal AI workshops",
-  },
-  {
-    title: "Deputy Secretary, Saranda House",
-    detail: "IIT Madras, 2021–22 · Sports Core, Paradox '22 (2300+ participants)",
   },
 ];
 

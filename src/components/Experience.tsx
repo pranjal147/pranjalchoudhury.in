@@ -7,7 +7,7 @@ export function Experience() {
   return (
     <section id="experience" className="border-t border-border px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionLabel index="04" label="Experience" />
+        <SectionLabel index="03" label="Experience" />
         <h2 className="mt-6 max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
           <DecryptedText text="Where I've shipped." />
         </h2>

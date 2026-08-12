@@ -23,9 +23,14 @@ import {
   SiFastapi,
   SiCelery,
 } from "react-icons/si";
+import { FaAws } from "react-icons/fa";
+import { DiMsqlServer } from "react-icons/di";
+import { TbVector } from "react-icons/tb";
+import { Bot, Database, Search, Server, Sparkles, Terminal, Boxes, Workflow } from "lucide-react";
 import type { IconType } from "react-icons";
+import type { ComponentType } from "react";
 
-const iconMap: Record<string, IconType> = {
+const iconMap: Record<string, IconType | ComponentType<{ size?: number; className?: string }>> = {
   python: SiPython,
   postgresql: SiPostgresql,
   docker: SiDocker,
@@ -49,21 +54,20 @@ const iconMap: Record<string, IconType> = {
   redis: SiRedis,
   fastapi: SiFastapi,
   celery: SiCelery,
-};
-
-const fallbackLabel: Record<string, string> = {
-  aws: "AWS",
-  kserve: "KS",
-  llm: "LLM",
-  rag: "RAG",
-  vector: "VEC",
-  manus: "MAN",
-  prompt: "PE",
-  sql: "SQL",
-  mssql: "MSSQL",
-  pgvector: "PGV",
-  pinecone: "PC",
-  dbt: "DBT",
+  aws: FaAws,
+  mssql: DiMsqlServer,
+  vector: TbVector,
+  // No real logo exists for these — a generic representative icon reads
+  // more intentional than a cryptic 2-3 letter abbreviation.
+  kserve: Server,
+  llm: Bot,
+  rag: Search,
+  manus: Sparkles,
+  prompt: Terminal,
+  pgvector: Database,
+  pinecone: Boxes,
+  dbt: Workflow,
+  sql: Database,
 };
 
 export function TechIcon({
@@ -75,20 +79,6 @@ export function TechIcon({
   size?: number;
   className?: string;
 }) {
-  const Icon = iconMap[iconKey];
-
-  if (Icon) {
-    return <Icon size={size} className={className} />;
-  }
-
-  const label = fallbackLabel[iconKey] ?? iconKey.slice(0, 3).toUpperCase();
-
-  return (
-    <span
-      className={`flex items-center justify-center font-mono font-bold text-accent ${className}`}
-      style={{ fontSize: size * 0.34 }}
-    >
-      {label}
-    </span>
-  );
+  const Icon = iconMap[iconKey] ?? Boxes;
+  return <Icon size={size} className={className} />;
 }

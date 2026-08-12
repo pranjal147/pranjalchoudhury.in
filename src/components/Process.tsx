@@ -7,7 +7,7 @@ export function Process() {
   return (
     <section className="border-t border-border px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionLabel index="03" label="Process" />
+        <SectionLabel index="02" label="Process" />
         <h2 className="mt-6 max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
           <DecryptedText text="Understand. Build. Ship." />
         </h2>

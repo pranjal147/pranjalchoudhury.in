@@ -7,9 +7,9 @@ export function Achievements() {
   return (
     <section className="border-t border-border px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionLabel index="07" label="Recognition" />
+        <SectionLabel index="06" label="Recognition" />
         <h2 className="mt-6 max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-          <DecryptedText text="Achievements & leadership." />
+          <DecryptedText text="Achievements & recognition." />
         </h2>
 
         <AnimatedGroup className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">

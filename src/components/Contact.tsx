@@ -46,12 +46,12 @@ export function Contact() {
       <div className="relative mx-auto max-w-6xl text-center">
         <div className="contact-reveal mx-auto flex w-fit items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
           <span className="h-px w-8 bg-accent/60" />
-          08 — Contact
+          07 — Contact
           <span className="h-px w-8 bg-accent/60" />
         </div>
 
         <h2 className="contact-reveal mx-auto mt-6 max-w-2xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-          <DecryptedText text="Let's build something that ships itself." />
+          <DecryptedText text="Building AI systems that need to work in production?" />
         </h2>
         <p className="contact-reveal mx-auto mt-4 max-w-xl text-muted">
           Open to AI engineering, ML engineering, and forward-deployed roles. Reach out

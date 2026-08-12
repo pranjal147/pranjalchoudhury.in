@@ -18,49 +18,25 @@ export function Depth() {
         </h2>
         <p className="mt-4 max-w-2xl text-balance text-muted">{depthStatement.body}</p>
 
-        <div className="relative mt-16">
-          <div className="absolute top-0 bottom-0 left-[15px] w-px bg-border sm:left-[19px]" />
-
-          <AnimatedGroup className="space-y-0">
-            {depthLadder.map((step, i) => {
-              const isLoopOrHarness =
-                step.layer === "Loop engineering" || step.layer === "Harness engineering";
-              return (
-                <div key={step.layer} className="relative flex gap-6 py-6 sm:gap-10">
-                  <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center sm:h-10 sm:w-10">
-                    <span
-                      className={
-                        "flex h-3 w-3 shrink-0 rounded-full border-2 " +
-                        (isLoopOrHarness
-                          ? "border-accent bg-accent"
-                          : "border-border bg-background")
-                      }
-                    />
-                  </div>
-
-                  <div className="flex-1 pb-2">
-                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span
-                        className={
-                          "font-mono text-xs uppercase tracking-widest " +
-                          (isLoopOrHarness ? "text-accent" : "text-muted")
-                        }
-                      >
-                        {String(i + 1).padStart(2, "0")} · {step.layer}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-xl font-medium tracking-tight sm:text-2xl">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </AnimatedGroup>
-        </div>
+        <AnimatedGroup className="mt-10 flex flex-wrap gap-2">
+          {depthLadder.map((step) => {
+            const isLoopOrHarness =
+              step.layer === "Loop engineering" || step.layer === "Harness engineering";
+            return (
+              <span
+                key={step.layer}
+                className={
+                  "rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-widest " +
+                  (isLoopOrHarness
+                    ? "border-accent text-accent"
+                    : "border-border text-muted")
+                }
+              >
+                {step.layer}
+              </span>
+            );
+          })}
+        </AnimatedGroup>
       </div>
     </section>
   );
