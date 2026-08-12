@@ -19,13 +19,11 @@ export function DecryptedText({
   iterations?: number;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref as never, { once: true, margin: "-40px" });
+  const inView = useInView(ref as never, { once: false, amount: 0.6 });
   const [display, setDisplay] = useState(text);
-  const started = useRef(false);
 
   useEffect(() => {
-    if (!inView || started.current) return;
-    started.current = true;
+    if (!inView) return;
 
     let frame = 0;
     const totalFrames = iterations;

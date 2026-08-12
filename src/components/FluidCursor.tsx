@@ -7,23 +7,21 @@ const SIM_RESOLUTION = 128;
 const DYE_RESOLUTION_DESKTOP = 720;
 const DYE_RESOLUTION_MOBILE = 420;
 const PRESSURE_ITERATIONS = 20;
-const CURL_STRENGTH = 22;
-const VELOCITY_DISSIPATION = 0.22;
-const DENSITY_DISSIPATION = 0.45;
-const SPLAT_RADIUS = 0.003;
-const SPLAT_FORCE = 5200;
-const COLOR_INTENSITY = 1.15;
+const CURL_STRENGTH = 18;
+const VELOCITY_DISSIPATION = 0.3;
+const DENSITY_DISSIPATION = 0.75;
+const SPLAT_RADIUS = 0.0022;
+const SPLAT_FORCE = 4200;
+const COLOR_INTENSITY = 0.55;
 
 const PALETTES = {
   dark: [
-    [0.85, 1.0, 0.25], // hot lime
-    [0.25, 1.0, 0.95], // bright cyan
-    [1.0, 0.45, 0.85], // magenta pop
+    [0.729, 1.0, 0.161], // lime accent
+    [0.161, 1.0, 0.831], // teal accent-2
   ],
   light: [
-    [0.85, 1.0, 0.25], // hot lime
-    [0.25, 1.0, 0.95], // bright cyan
-    [1.0, 0.45, 0.85], // magenta pop
+    [0.31, 0.62, 0.12], // dark green accent
+    [0.06, 0.56, 0.47], // deep teal accent-2
   ],
 };
 
@@ -206,8 +204,8 @@ in vec2 vUv;
 uniform sampler2D uTexture;
 out vec4 fragColor;
 void main () {
-    vec3 c = texture(uTexture, vUv).rgb * 1.6;
-    float alpha = clamp(max(c.r, max(c.g, c.b)) * 2.4, 0.0, 1.0);
+    vec3 c = texture(uTexture, vUv).rgb;
+    float alpha = clamp(max(c.r, max(c.g, c.b)) * 1.6, 0.0, 1.0);
     fragColor = vec4(c, alpha);
 }`;
 
