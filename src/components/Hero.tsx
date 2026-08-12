@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
 import { heroStats, profile } from "@/lib/data";
-import { NeuralBackground } from "./NeuralBackground";
+import { ParticleLab } from "./ParticleLab";
 import { TextPressure } from "./react-bits/text-pressure";
 import { Lanyard } from "./react-bits/lanyard";
 import { Magnetic } from "./motion-primitives/magnetic";
@@ -41,7 +41,7 @@ export function Hero() {
       ref={sectionRef}
       className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-24"
     >
-      <NeuralBackground />
+      <ParticleLab />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_srgb,var(--accent)_10%,transparent),transparent)]" />
 
       <div className="absolute right-6 top-16 hidden sm:right-10 sm:top-20 md:block">
