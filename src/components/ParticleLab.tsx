@@ -48,10 +48,10 @@ export function ParticleLab({ className = "" }: { className?: string }) {
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
     const material = new THREE.PointsMaterial({
-      size: 0.06,
+      size: 0.075,
       vertexColors: true,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.65,
       depthWrite: false,
       sizeAttenuation: true,
       blending: THREE.AdditiveBlending,

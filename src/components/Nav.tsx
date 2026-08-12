@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { profile } from "@/lib/data";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -36,7 +35,6 @@ export function Nav() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <ThemeToggle />
           <a
             href={profile.resumeUrl}
             target="_blank"
@@ -54,7 +52,6 @@ export function Nav() {
         </div>
 
         <div className="flex items-center gap-3 md:hidden">
-          <ThemeToggle />
           <button
             className="text-foreground"
             onClick={() => setOpen((v) => !v)}

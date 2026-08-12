@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
   --background: #08090a;
   --foreground: #f4f4f3;
@@ -11,28 +9,6 @@
   --accent-2: #29ffd4;
   --surface: #101110;
   --surface-hover: #171816;
-}
-
-.dark {
-  --background: #08090a;
-  --foreground: #f4f4f3;
-  --muted: #9a9a95;
-  --border: #1f201f;
-  --accent: #baff29;
-  --accent-2: #29ffd4;
-  --surface: #101110;
-  --surface-hover: #171816;
-}
-
-:root:not(.dark) {
-  --background: #fbfbf9;
-  --foreground: #0e0f0d;
-  --muted: #63645e;
-  --border: #e4e4df;
-  --accent: #4f9d1f;
-  --accent-2: #0f8f77;
-  --surface: #ffffff;
-  --surface-hover: #f2f2ee;
 }
 
 @theme inline {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useTheme } from "next-themes";
 
 const SIM_RESOLUTION = 128;
 const DYE_RESOLUTION_DESKTOP = 720;
@@ -14,16 +13,10 @@ const SPLAT_RADIUS = 0.0022;
 const SPLAT_FORCE = 4200;
 const COLOR_INTENSITY = 0.55;
 
-const PALETTES = {
-  dark: [
-    [0.729, 1.0, 0.161], // lime accent
-    [0.161, 1.0, 0.831], // teal accent-2
-  ],
-  light: [
-    [0.31, 0.62, 0.12], // dark green accent
-    [0.06, 0.56, 0.47], // deep teal accent-2
-  ],
-};
+const PALETTE = [
+  [0.729, 1.0, 0.161], // lime accent
+  [0.161, 1.0, 0.831], // teal accent-2
+];
 
 const baseVertexShader = `#version 300 es
 precision highp float;
@@ -265,12 +258,6 @@ function getUniforms(gl: WebGL2RenderingContext, program: WebGLProgram) {
 
 export function FluidCursor() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { resolvedTheme } = useTheme();
-  const themeRef = useRef(resolvedTheme);
-
-  useEffect(() => {
-    themeRef.current = resolvedTheme;
-  }, [resolvedTheme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -473,13 +460,8 @@ export function FluidCursor() {
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerleave", handlePointerLeave);
 
-    function getPalette() {
-      return themeRef.current === "light" ? PALETTES.light : PALETTES.dark;
-    }
-
     function splat(x: number, y: number, dx: number, dy: number) {
-      const palette = getPalette();
-      const color = palette[pointer.colorIndex % palette.length];
+      const color = PALETTE[pointer.colorIndex % PALETTE.length];
       pointer.colorIndex++;
 
       gl!.useProgram(programs.splat.program);
@@ -628,7 +610,7 @@ export function FluidCursor() {
       ref={canvasRef}
       aria-hidden
       className="pointer-events-none fixed inset-0 z-40 h-full w-full"
-      style={{ mixBlendMode: resolvedTheme === "light" ? "multiply" : "screen" }}
+      style={{ mixBlendMode: "screen" }}
     />
   );
 }

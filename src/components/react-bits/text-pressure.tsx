@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export function TextPressure({
   text,
@@ -53,23 +53,39 @@ export function TextPressure({
     };
   }, [maxWeight, maxWidth, minWeight, minWidth, range]);
 
+  const words = text.split(" ");
+  const nodes: ReactNode[] = [];
+  let letterIndex = 0;
+
+  words.forEach((word, wordIdx) => {
+    if (wordIdx > 0) nodes.push(" ");
+    nodes.push(
+      <span key={wordIdx} style={{ display: "inline-block", whiteSpace: "nowrap" }}>
+        {word.split("").map((char) => {
+          const i = letterIndex++;
+          return (
+            <span
+              key={i}
+              ref={(el) => {
+                letterRefs.current[i] = el;
+              }}
+              style={{
+                display: "inline-block",
+                fontVariationSettings: `"wght" ${minWeight}`,
+                transition: "font-variation-settings 0.05s linear",
+              }}
+            >
+              {char}
+            </span>
+          );
+        })}
+      </span>
+    );
+  });
+
   return (
     <div ref={containerRef} className={className} aria-label={text}>
-      {text.split("").map((char, i) => (
-        <span
-          key={i}
-          ref={(el) => {
-            letterRefs.current[i] = el;
-          }}
-          style={{
-            display: "inline-block",
-            fontVariationSettings: `"wght" ${minWeight}`,
-            transition: "font-variation-settings 0.05s linear",
-          }}
-        >
-          {char === " " ? " " : char}
-        </span>
-      ))}
+      {nodes}
     </div>
   );
 }
